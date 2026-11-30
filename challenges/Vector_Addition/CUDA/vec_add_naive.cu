@@ -1,6 +1,6 @@
 #include <cuda_runtime.h>
 
-__global__ void vector_add(const float4* __restrict__ A, const float4* __restrict__ B, float4* __restrict__ C, int N) 
+__global__ void vector_add(const float* __restrict__ A, const float* __restrict__ B, float* __restrict__ C, int N) 
 {
     int idx = blockDim.x * blockIdx.x + threadIdx.x;
     if(idx < N)
